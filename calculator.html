@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Калькулятор стоимости услуг «КОД для Вашего бизнеса» — аудит, обучение, ИИ-ассистенты, интеграция и поддержка." />
+  <title>Калькулятор услуг — КОД для Вашего бизнеса</title>
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/calculator.css" />
+</head>
+<body>
+  <main class="app">
+    <div class="page-header">
+      <a class="page-header__logo" href="index.html">КОД для Вашего бизнеса</a>
+      <a class="page-header__back" href="index.html">← На главную</a>
+    </div>
+
+    <header class="hero">
+      <div class="hero__label">КОД для Вашего бизнеса</div>
+      <h1>Расчет стоимости услуг</h1>
+      <p>
+        Выберите услуги, укажите параметры и получите предварительный расчет стоимости.
+        После расчета можно сформировать текст заявки.
+      </p>
+    </header>
+
+    <section class="layout">
+      <div>
+        <article class="card">
+          <div class="card__head">
+            <h2>1. Аудит</h2>
+            <span class="badge">от 10 000 ₽</span>
+          </div>
+
+          <label class="switch-line">
+            <input type="checkbox" id="auditEnabled" />
+            <span>Добавить аудит</span>
+          </label>
+
+          <div id="auditBlock" class="fields hidden">
+            <div>
+              <label for="auditType">Тип клиента</label>
+              <select id="auditType">
+                <option value="legal">Юридическое лицо</option>
+                <option value="person">Физическое лицо</option>
+              </select>
+            </div>
+
+            <div id="auditLegalBlock">
+              <label for="auditPeople">Количество интервьюируемых сотрудников</label>
+              <input type="number" id="auditPeople" min="1" max="500" value="4" />
+              <div class="note">
+                Для юридических лиц: 50 000 ₽ включает до 4 интервьюируемых.
+                Каждый дополнительный участник — 15 000 ₽.
+              </div>
+            </div>
+
+            <div id="auditPersonBlock" class="hidden">
+              <div class="note">
+                Для физических лиц аудит задач рассчитывается фиксированной стоимостью — 10 000 ₽.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__head">
+            <h2>2. Обучение</h2>
+            <span class="badge">от 5 500 ₽ / час</span>
+          </div>
+
+          <label class="switch-line">
+            <input type="checkbox" id="trainingEnabled" />
+            <span>Добавить обучение</span>
+          </label>
+
+          <div id="trainingBlock" class="fields hidden">
+            <div class="row">
+              <div>
+                <label for="trainingPeople">Количество участников</label>
+                <input type="number" id="trainingPeople" min="1" max="500" value="1" />
+              </div>
+
+              <div>
+                <label for="trainingFormat">Формат курса</label>
+                <select id="trainingFormat">
+                  <option value="3">Экспресс-курс — 3 часа</option>
+                  <option value="10">Курс с погружением — 10 часов</option>
+                  <option value="20">Профи — 20 часов</option>
+                  <option value="custom">Указать часы вручную</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="trainingCustomHoursBlock" class="hidden">
+              <label for="trainingHours">Количество часов</label>
+              <input type="number" id="trainingHours" min="1" max="300" value="3" />
+            </div>
+
+            <div class="note">
+              1–3 человека: 5 500 ₽ × количество человек × часы.
+              Более 3 человек: 13 500 ₽ × часы за группу.
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__head">
+            <h2>3. Разработка ИИ-ассистентов</h2>
+            <span class="badge">от 40 000 ₽</span>
+          </div>
+
+          <label class="switch-line">
+            <input type="checkbox" id="aiEnabled" />
+            <span>Добавить разработку ИИ-ассистентов</span>
+          </label>
+
+          <div id="aiBlock" class="fields hidden">
+            <div>
+              <label for="aiBasic">Базовые ассистенты — 40 000 ₽ / шт.</label>
+              <input type="number" id="aiBasic" min="0" max="100" value="0" />
+              <div class="hint">
+                Пример: проведение собеседования в форме вопрос-ответ и подготовка сводного отчета с выводами по всем кандидатам.
+              </div>
+            </div>
+
+            <div>
+              <label for="aiMiddle">Средние ассистенты — 150 000 ₽ / шт.</label>
+              <input type="number" id="aiMiddle" min="0" max="100" value="0" />
+              <div class="hint">
+                Пример: создание базы документации компании для интеллектуального поиска по запросам.
+              </div>
+            </div>
+
+            <div>
+              <label for="aiComplex">Сложные ассистенты — от 700 000 ₽ / шт.</label>
+              <input type="number" id="aiComplex" min="0" max="100" value="0" />
+              <div class="hint">
+                Пример: поиск информации в разных автоматизированных системах, структурирование, анализ и дашборды.
+                В калькуляторе используется минимальная расчетная стоимость 700 000 ₽. Итог уточняется после диагностики.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__head">
+            <h2>4. Интеграция</h2>
+            <span class="badge">80 000 ₽ / поток</span>
+          </div>
+
+          <label class="switch-line">
+            <input type="checkbox" id="integrationEnabled" />
+            <span>Добавить интеграцию</span>
+          </label>
+
+          <div id="integrationBlock" class="fields hidden">
+            <div>
+              <label for="dataFlows">Количество потоков данных</label>
+              <input type="number" id="dataFlows" min="1" max="200" value="1" />
+            </div>
+
+            <div class="note">
+              Поток данных — отдельное направление передачи информации между системами.
+              Примеры: сайт → CRM, CRM → Google Таблица, 1С → BI-отчет.
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__head">
+            <h2>5. Регламенты</h2>
+            <span class="badge">25 000 ₽ / документ</span>
+          </div>
+
+          <label class="switch-line">
+            <input type="checkbox" id="regulationsEnabled" />
+            <span>Добавить разработку регламентов</span>
+          </label>
+
+          <div id="regulationsBlock" class="fields hidden">
+            <div>
+              <label for="documentsCount">Количество документов</label>
+              <input type="number" id="documentsCount" min="1" max="300" value="1" />
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__head">
+            <h2>6. Поддержка пользователей</h2>
+            <span class="badge">от 2 500 ₽ / чел. в месяц</span>
+          </div>
+
+          <label class="switch-line">
+            <input type="checkbox" id="supportEnabled" />
+            <span>Добавить поддержку после обучения</span>
+          </label>
+
+          <div id="supportBlock" class="fields hidden">
+            <div>
+              <label for="supportType">Формат поддержки</label>
+              <select id="supportType">
+                <option value="oneMonth">1 месяц — 3 000 ₽ за человека</option>
+                <option value="twoMonths">2 месяца — 2 500 ₽ за человека в месяц</option>
+                <option value="quarter">1 встреча в квартал при договоре на год — 60 000 ₽</option>
+              </select>
+            </div>
+
+            <div id="supportPeopleBlock">
+              <label for="supportPeople">Количество сотрудников</label>
+              <input type="number" id="supportPeople" min="1" max="500" value="1" />
+            </div>
+
+            <div class="note">
+              Поддержка включает ответы на вопросы при использовании знаний в работе,
+              а также разбор последних обновлений нейросетей с привязкой к задачам сотрудников.
+              Формула для 2 месяцев: количество сотрудников × 2 × 2 500 ₽.
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__head">
+            <h2>7. Условия договора</h2>
+            <span class="badge">скидка 10%</span>
+          </div>
+
+          <label class="switch-line">
+            <input type="checkbox" id="fullCycle" />
+            <span>Договор на полный цикл — применить скидку 10%</span>
+          </label>
+
+          <div class="note">
+            Скидка применяется ко всей сумме выбранных услуг.
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__head">
+            <h2>8. Заявка</h2>
+            <span class="badge">текст заявки</span>
+          </div>
+
+          <div class="fields">
+            <div class="row">
+              <div>
+                <label for="clientName">ФИО</label>
+                <input type="text" id="clientName" maxlength="120" placeholder="Иванов Иван" />
+              </div>
+
+              <div>
+                <label for="clientPhone">Телефон</label>
+                <input type="tel" id="clientPhone" maxlength="40" placeholder="+7..." />
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <label for="clientEmail">Email</label>
+                <input type="email" id="clientEmail" maxlength="120" placeholder="mail@example.com" />
+              </div>
+
+              <div>
+                <label for="clientCompany">Компания</label>
+                <input type="text" id="clientCompany" maxlength="160" placeholder="Название компании" />
+              </div>
+            </div>
+
+            <div>
+              <label for="clientProblems">Какие вопросы требуется решить</label>
+              <textarea id="clientProblems" maxlength="1200" placeholder="Опишите задачи, процессы или сложности"></textarea>
+            </div>
+
+            <div>
+              <label for="clientExpected">Какой результат ожидаете</label>
+              <textarea id="clientExpected" maxlength="1200" placeholder="Например: сокращение 2 сотрудников, экономия времени на задачу на 20%, получение дополнительных заказов"></textarea>
+            </div>
+
+            <button class="btn btn--full" type="button" id="createRequestBtn">
+              Сформировать заявку
+            </button>
+
+            <textarea class="request-output" id="requestOutput" readonly placeholder="Здесь появится текст заявки после нажатия кнопки"></textarea>
+          </div>
+        </article>
+      </div>
+
+      <aside class="summary">
+        <article class="card">
+          <div class="card__head">
+            <h2>Итоговый расчет</h2>
+          </div>
+
+          <div class="summary__total" id="totalAmount">0 ₽</div>
+
+          <div class="summary__line">
+            <span>Аудит</span>
+            <strong id="auditCost">0 ₽</strong>
+          </div>
+
+          <div class="summary__line">
+            <span>Обучение</span>
+            <strong id="trainingCost">0 ₽</strong>
+          </div>
+
+          <div class="summary__line">
+            <span>ИИ-ассистенты</span>
+            <strong id="aiCost">0 ₽</strong>
+          </div>
+
+          <div class="summary__line">
+            <span>Интеграция</span>
+            <strong id="integrationCost">0 ₽</strong>
+          </div>
+
+          <div class="summary__line">
+            <span>Регламенты</span>
+            <strong id="regulationsCost">0 ₽</strong>
+          </div>
+
+          <div class="summary__line">
+            <span>Поддержка</span>
+            <strong id="supportCost">0 ₽</strong>
+          </div>
+
+          <div class="summary__line">
+            <span>Сумма до скидки</span>
+            <strong id="subtotalCost">0 ₽</strong>
+          </div>
+
+          <div class="summary__line summary__line--discount">
+            <span>Скидка</span>
+            <strong id="discountCost">0 ₽</strong>
+          </div>
+
+          <button class="btn btn--full" type="button" id="calculateBtn">
+            Рассчитать стоимость
+          </button>
+
+          <button class="btn btn--full btn--secondary" type="button" id="resetBtn">
+            Сбросить расчет
+          </button>
+
+          <div class="summary__small">
+            Расчет предварительный. Итоговая стоимость уточняется после диагностики задачи.
+          </div>
+        </article>
+      </aside>
+    </section>
+  </main>
+
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">☀️</button>
+
+  <script src="js/calculator.js"></script>
+</body>
+</html>
